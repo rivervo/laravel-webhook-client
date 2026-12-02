@@ -23,7 +23,8 @@ use crate::signature::{DefaultSignatureValidator, SignatureValidator};
 /// ```
 #[derive(Debug, Clone, Section)]
 pub struct WebhookClientConfig {
-    /// The secret of every [`WebhookConfig`] that doesn't set its own `signing_secret`:
+    /// The secret of the [`WebhookConfig`] named `default` when it doesn't set its own
+    /// `signing_secret`:
     /// `env('WEBHOOK_CLIENT_SECRET')` in the published config's `default` entry.
     #[env("WEBHOOK_CLIENT_SECRET")]
     pub signing_secret: Option<String>,
@@ -67,7 +68,8 @@ impl Default for StoreHeaders {
 pub struct WebhookConfig {
     /// The config's name, which [`webhooks`](crate::WebhookRoutes::webhooks) routes use.
     pub name: String,
-    /// The secret every call is signed with, or `None` for `WEBHOOK_CLIENT_SECRET`.
+    /// The secret every call is signed with. `None` uses `WEBHOOK_CLIENT_SECRET` for the config
+    /// named `default`, and leaves other configs without a secret.
     pub signing_secret: Option<String>,
     /// The name of the header containing the signature. Defaults to `Signature`.
     pub signature_header_name: String,

@@ -61,7 +61,8 @@ impl ServiceProvider for WebhookClientServiceProvider {
         let repository = WebhookConfigRepository::new();
         for config in &self.configs {
             let mut config = config.clone();
-            if config.signing_secret.is_none() {
+            // Like `env('WEBHOOK_CLIENT_SECRET')` in the published config's `default` entry...
+            if config.name == "default" && config.signing_secret.is_none() {
                 config.signing_secret.clone_from(&secret);
             }
             repository.add_config(config);

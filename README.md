@@ -48,7 +48,7 @@ Application::configure()
 
 | Setting | Default |
 | --- | --- |
-| `signing_secret` | `WEBHOOK_CLIENT_SECRET` |
+| `signing_secret` | `WEBHOOK_CLIENT_SECRET` for the config named `default`, as in the published config; other configs set their own |
 | `signature_header_name` | `Signature` |
 | `signature_validator` | `DefaultSignatureValidator` |
 | `webhook_profile` | `ProcessEverythingWebhookProfile` |
@@ -280,7 +280,6 @@ The tests port the PHP package's `WebhookControllerTest`, `WebhooksRouteMacroTes
 ## Differences from PHP
 
 - Configs are `WebhookConfig` values registered on the provider instead of a config file; the classes PHP names (validator, profile, response, model, job) are trait implementations.
-- A config without its own `signing_secret` uses `WEBHOOK_CLIENT_SECRET`, as the published config's `default` entry does.
 - `webhook_model`: Rust models can't extend `WebhookCall`, so `WebhookModel` changes how a call is stored, but the call is always a row of `webhook_calls`.
 - `WebhookProfile::should_process` is async and returns a `Result`.
 - Routes have no names in Laravel Rust, so there is no `webhook-client-{name}` route name and no `add_unique_token_to_route_name` setting; each route carries its config name itself, so several routes can share a config.

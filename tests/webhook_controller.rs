@@ -245,6 +245,24 @@ async fn the_signing_secret_defaults_to_the_environment() {
 }
 
 #[laravel::test]
+async fn only_the_default_config_uses_the_environment_secret() {
+    let app =
+        configure_with(WebhookConfig::new("alternative-config").process_webhook_job::<ProcessWebhookJobTestClass>())
+            .with_envs([("WEBHOOK_CLIENT_SECRET", SECRET)])
+            .create();
+
+    // Without its own secret, a config other than `default` can't check signatures...
+    post(
+        &app,
+        "/incoming-webhooks-alternative-config",
+        Some(&determine_signature(PAYLOAD)),
+    )
+    .await
+    .assert_status(500);
+    assert!(app.scope(async || calls().await).await.is_empty());
+}
+
+#[laravel::test]
 async fn a_missing_signing_secret_is_an_invalid_config() {
     let app =
         configure_with(WebhookConfig::new("default").process_webhook_job::<ProcessWebhookJobTestClass>()).create();
