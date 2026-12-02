@@ -2182,8 +2182,9 @@ dependencies = [
 
 [[package]]
 name = "laravel-webhook-client"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
+ "form_urlencoded",
  "futures-util",
  "hex",
  "hmac",

@@ -53,13 +53,14 @@ impl WebhookCall {
         .await
     }
 
-    /// The request's input: `$request->input()`.
+    /// The request's input: `$request->input()`, the query string's parameters with the body's
+    /// input on top.
     ///
     /// # Errors
     ///
-    /// Fails when the input can't be read as an object.
+    /// Fails when the body's input can't be read as an object.
     pub fn build_payload_from_request(request: &Request) -> laravel::Result<Map<String, Json>> {
-        request.parse::<Map<String, Json>>()
+        crate::query_input::input(request)
     }
 
     /// The headers the config stores, as `{"lowercase-name": ["value", ...]}`: `headersToStore`.

@@ -48,6 +48,25 @@ async fn it_can_process_a_webhook_request(app: Application) {
     jobs.assert_pushed_where::<ProcessWebhookJobTestClass>(|job| job.job().webhook_call.id == calls[0].id);
 }
 
+/// The payload is `$request->input()`: the query string's parameters, with the body on top.
+#[laravel::test(app = common::create)]
+async fn the_payload_holds_the_query_string_too(app: Application) {
+    let _jobs = queue::fake();
+    let _events = event::fake();
+
+    post(
+        &app,
+        "/incoming-webhooks?source=shop&a=2",
+        Some(&determine_signature(PAYLOAD)),
+    )
+    .await
+    .assert_successful();
+
+    let calls = calls().await;
+    assert_eq!(calls.len(), 1);
+    assert_eq!(calls[0].payload, Some(json!({ "source": "shop", "a": 1 })));
+}
+
 #[laravel::test(app = common::create)]
 async fn it_will_not_process_a_request_with_an_invalid_payload(app: Application) {
     let jobs = queue::fake();

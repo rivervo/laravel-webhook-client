@@ -14,6 +14,7 @@ mod model;
 mod processor;
 mod profile;
 mod provider;
+mod query_input;
 mod response;
 mod routes;
 mod signature;

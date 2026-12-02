@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.1.1 — 2026-12-02
+
+- Fixed: `WebhookCall::build_payload_from_request`, and so the stored payload, held only the body input. It now holds the query string's parameters too, with the body on top, as PHP's `$request->input()` does.
+
 ## 0.1.0 — 2026-12-02
 
 First release, following spatie/laravel-webhook-client 3.7.0: the `webhook_calls` table, webhook configs, the `webhooks` route, `DefaultSignatureValidator`, `ProcessEverythingWebhookProfile`, `DefaultRespondsTo`, the queued `ProcessWebhookJob`, `InvalidWebhookSignatureEvent`, and `webhook-client:clean`.
