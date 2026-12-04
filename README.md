@@ -19,7 +19,7 @@ To send webhooks, take a look at [laravel-webhook-server](https://github.com/riv
 - [Deleting models](#deleting-models)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -288,9 +288,9 @@ The tests port the PHP package's `WebhookControllerTest`, `WebhooksRouteMacroTes
 - `save_exception` stores `code` `0` and an empty `trace`: Rust errors have neither.
 - Pruning is the `webhook-client:clean` command and `WebhookCall::prune()`: Laravel Rust has no `model:prune`.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
-- Attachments: `store_attachments`, storing multipart file uploads in the `attachments` column, and `getAttachments()`. The column exists (the migration matches PHP), but 0.1 leaves it `NULL`.
+- Attachments: `store_attachments`, storing multipart file uploads in the `attachments` column, and `getAttachments()`. The column exists (the migration matches PHP), but the port leaves it `NULL`.
 - A migration publish command (`vendor:publish --tag=webhook-client-migrations`); `ignore_migrations()` already lets an application ship its own copy.
 
 ## License
