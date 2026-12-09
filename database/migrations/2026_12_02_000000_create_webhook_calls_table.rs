@@ -1,8 +1,8 @@
 //! `create_webhook_calls_table`: the table that stores every received webhook call.
 
-use laravel::db::AnyTransaction;
+use laravel::db::Transaction;
 
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("webhook_calls", |table| {
             table.big_increments("id");
