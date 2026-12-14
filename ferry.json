@@ -1,0 +1,9 @@
+{
+  "ports": "spatie/laravel-webhook-client",
+  "parity": "partial",
+  "missing": [
+    "Storing multipart file attachments (store_attachments, getAttachments())",
+    "Publishing the migration with vendor:publish --tag=webhook-client-migrations",
+    "QUERY HTTP method for webhook routes"
+  ]
+}
