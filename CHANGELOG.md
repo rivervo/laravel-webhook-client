@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+- Supports laravel-rust 0.4: the requirement is now `>=0.3, <1`. Applications on laravel-rust 0.3 keep working.
+
 ## 0.3.0 — 2026-12-09
 
 - Requires laravel-rust 0.3 (`laravel-rust = "0.3"`; unified database API without sqlx). The `webhook_calls` migrations take `laravel::db::Transaction` (was `AnyTransaction`); the table layout is unchanged. See laravel-rust's upgrade guide for the application side.
